@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join my MindIQ group</title>
+<meta name="description" content="You're invited to a MindIQ friend group: play the same daily brain test and see who wins today and this week.">
+<meta property="og:title" content="Join my MindIQ group 🧠">
+<meta property="og:description" content="Play the same daily brain test as your friends and see who wins today and this week.">
+<meta property="og:image" content="https://jorg1x.github.io/mindiq/img/icon-512.png">
+<meta name="robots" content="noindex">
+<script>
+// iPhone Safari banner at the top: "Open" when MindIQ is installed (it opens the invite), "Get" when it isn't.
+(function () {
+  var code = (new URLSearchParams(location.search).get('code') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  var m = document.createElement('meta');
+  m.name = 'apple-itunes-app';
+  m.content = 'app-id=6847675816' + (/^[A-HJ-NP-Z2-9]{6}$/.test(code) ? ', app-argument=mindiq://join/' + code : '');
+  document.head.appendChild(m);
+})();
+</script>
+<link rel="icon" href="img/favicon-64.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap top">
+<a class="brand" href="./"><img src="img/icon-180.png" alt="" width="40" height="40"><span class="wordmark">Mind<span>IQ</span></span></a>
+<nav aria-label="Main"><a href="./">Home</a><a href="./#help">Help</a></nav>
+</header>
+
+<main class="wrap doc join">
+<h1>You’re invited to a MindIQ group</h1>
+<p class="lead">Play the same daily brain test as your friends and see who wins today and this week.</p>
+
+<div id="invite">
+<p class="phone-only"><a class="btn" id="open" href="#">Join the group</a></p>
+<p class="hint phone-only" id="open-hint">Opens MindIQ and asks if you want to join. No MindIQ on your phone yet? You go straight to the store to get it, free.</p>
+<p class="hint" id="desktop-hint" hidden>Open this invite on your phone to join the group.</p>
+<p class="broken" id="android-soon" hidden>MindIQ for Android is coming soon to Google Play. Keep this invite: once it’s out, tap the link again to join.</p>
+
+<div class="codebox">
+<small>Group code</small>
+<strong id="code">––– –––</strong>
+<button type="button" id="copy" class="copy">Copy code</button>
+</div>
+</div>
+
+<p id="broken" class="broken" hidden>This invite link isn’t complete. Ask your friend to send it again, or type the code they gave you in MindIQ → Ranking → Friends → Join with a code.</p>
+
+<h2>New to MindIQ?</h2>
+<ol class="howto">
+<li>Get MindIQ. It’s free.</li>
+<li>Come back to this invite and tap <b>Join the group</b> again.</li>
+<li>Or open MindIQ, go to <b>Ranking</b> → <b>Friends</b> → <b>Join with a code</b> and paste the code. We copy it for you when you tap Join the group.</li>
+</ol>
+<p class="stores">
+<a class="store" id="appstore" href="https://apps.apple.com/app/id6847675816"><small>Download on the</small><strong>App Store</strong></a>
+<a class="store" id="googleplay" href="https://play.google.com/store/apps/details?id=com.depq.mindiq"><small>Get it on</small><strong>Google Play</strong></a>
+<span class="soon" id="play-soon" hidden>Android: coming soon</span>
+</p>
+</main>
+
+<footer>
+<div class="wrap">
+<span>© 2026 Jorge Luis</span>
+<nav aria-label="Legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:stylesync.dev@gmail.com">Contact</a></nav>
+</div>
+</footer>
+
+<script>
+(function () {
+  // ---- Settings ----
+  var APP_STORE = 'https://apps.apple.com/app/id6847675816';
+  var PLAY_STORE = 'https://play.google.com/store/apps/details?id=com.depq.mindiq';
+  var ANDROID_PACKAGE = 'com.depq.mindiq';
+  var PLAY_LIVE = false;   // set to true when MindIQ is on Google Play
+
+  var $ = function (id) { return document.getElementById(id); };
+  var show = function (id, on) { $(id).hidden = !on; };
+
+  // ---- The phone ----
+  var ua = navigator.userAgent;
+  var isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var isAndroid = /Android/.test(ua);
+
+  // Only the store for this phone (both on a computer).
+  show('appstore', !isAndroid);
+  show('googleplay', !isIOS && PLAY_LIVE);
+  show('play-soon', !isIOS && !PLAY_LIVE);
+
+  // ---- The code from the link: join.html?code=K7M4QX (no I, O, 0 or 1) ----
+  var code = (new URLSearchParams(location.search).get('code') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (!/^[A-HJ-NP-Z2-9]{6}$/.test(code)) {
+    show('invite', false);
+    show('broken', true);
+    return;
+  }
+  $('code').textContent = code.slice(0, 3) + ' ' + code.slice(3);
+  var appLink = 'mindiq://join/' + code;
+
+  var copyCode = function () {
+    try { if (navigator.clipboard) return navigator.clipboard.writeText(code); } catch (e) {}
+    return Promise.reject();
+  };
+  $('copy').addEventListener('click', function () {
+    copyCode().then(function () {
+      $('copy').textContent = 'Copied';
+      setTimeout(function () { $('copy').textContent = 'Copy code'; }, 2000);
+    }, function () {});
+  });
+
+  // Try to open MindIQ; if the phone is still on this page after a moment, the app isn't there.
+  var tryApp = function (link, notInstalled) {
+    var left = false;
+    var away = function () { if (document.hidden) left = true; };
+    document.addEventListener('visibilitychange', away);
+    window.addEventListener('pagehide', away);
+    window.location.href = link;
+    setTimeout(function () {
+      document.removeEventListener('visibilitychange', away);
+      if (!left && !document.hidden) notInstalled();
+    }, 1600);
+  };
+
+  if (!isIOS && !isAndroid) {
+    // A computer: nothing to open. Show the code and the stores.
+    document.querySelectorAll('.phone-only').forEach(function (el) { el.hidden = true; });
+    show('desktop-hint', true);
+    return;
+  }
+
+  $('open').addEventListener('click', function (e) {
+    e.preventDefault();
+    copyCode().catch(function () {});   // so it can be pasted after installing
+    if (isIOS) {
+      tryApp(appLink, function () { window.location.href = APP_STORE; });
+    } else if (PLAY_LIVE) {
+      // Chrome on Android opens MindIQ if it's installed, or its Google Play page if not.
+      window.location.href = 'intent://join/' + code + '#Intent;scheme=mindiq;package=' + ANDROID_PACKAGE + ';end';
+    } else {
+      tryApp(appLink, function () { show('android-soon', true); });
+    }
+  });
+})();
+</script>
+</body>
+</html>

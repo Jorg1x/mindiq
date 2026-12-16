@@ -154,3 +154,20 @@ footer a { color: var(--graphite); }
 .games span { color: var(--graphite); font-size: 0.92rem; }
 .games .em { font-size: 1.6rem; line-height: 1; margin-bottom: 8px; display: block; }
 @media (max-width: 900px) { .games { grid-template-columns: repeat(2, 1fr); } }
+
+/* ---------- invite page (join.html) ---------- */
+.join .lead { font-size: 1.15rem; color: var(--graphite); margin: 0 0 28px; }
+.codebox { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 6px; background: var(--peach); border-radius: 22px; padding: 18px 22px; margin: 0 0 22px; }
+.codebox small { color: var(--orange-deep); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; font-size: 0.78rem; }
+.codebox strong { font-family: var(--display); font-size: clamp(2.4rem, 9vw, 3.4rem); letter-spacing: 0.08em; line-height: 1; color: var(--ink); }
+.copy { font: inherit; font-weight: 600; font-size: 0.92rem; color: var(--orange-deep); background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.btn { display: inline-block; background: var(--orange); color: #fff; text-decoration: none; font-weight: 600; font-size: 1.1rem; border-radius: 14px; padding: 14px 26px; }
+.btn:hover { background: var(--orange-deep); color: #fff; }
+.hint { color: var(--graphite); font-size: 0.93rem; margin-top: 8px; }
+.broken { background: var(--peach); border-radius: 18px; padding: 16px 18px; }
+.howto { padding-left: 1.3em; }
+.howto li { margin: 6px 0; }
+.stores { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.stores [hidden] { display: none; }
+#invite .btn { margin-bottom: 4px; }
+#invite .codebox { margin-top: 18px; }
